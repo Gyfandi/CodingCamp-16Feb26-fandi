@@ -76,3 +76,35 @@ function filterTasks(filter) {
     currentFilter = filter;
     renderTasks();
 }
+
+const popup = document.getElementById("longPressPopup");
+let hoverTimer;
+
+function enableHoverPopup(button, text) {
+    if (!button) return;
+
+    button.addEventListener("mouseenter", () => {
+        hoverTimer = setTimeout(() => {
+            popup.textContent = text;
+
+            const rect = button.getBoundingClientRect();
+            popup.style.top = rect.top - 45 + "px";
+            popup.style.left = rect.left + "px";
+
+            popup.classList.add("show");
+        }, 400);
+    });
+
+    button.addEventListener("mouseleave", () => {
+        clearTimeout(hoverTimer);
+        popup.classList.remove("show");
+    });
+}
+
+window.onload = function() {
+    enableHoverPopup(document.getElementById("addBtn"), "Add a new task");
+    enableHoverPopup(document.getElementById("allBtn"), "Show all tasks");
+    enableHoverPopup(document.getElementById("completedBtn"), "Show completed tasks");
+    enableHoverPopup(document.getElementById("pendingBtn"), "Show pending tasks");
+    enableHoverPopup(document.getElementById("taskList"), "Click ✓ to toggle status, 🗑 to delete");
+};
